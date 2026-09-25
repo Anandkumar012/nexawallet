@@ -1,0 +1,325 @@
+/* =========================
+   FLASH OVERLAY
+   ========================= */
+
+.flash-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.42);
+
+    z-index: 9998;
+}
+
+
+/* =========================
+   FLASH CONTAINER
+   ========================= */
+
+.flash-container {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 9999;
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   FLASH MESSAGE BOX
+   ========================= */
+
+.flash-message {
+    position: relative;
+
+    width: min(390px, 100%);
+
+    padding: 30px 26px 26px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    border: 1px solid rgba(245, 185, 0, 0.28);
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 30, 30, 0.98),
+            rgba(15, 15, 15, 0.98)
+        );
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.65),
+        0 0 35px rgba(245, 185, 0, 0.08);
+
+    color: #ffffff;
+
+    overflow: hidden;
+
+    pointer-events: auto;
+
+    animation: flash-pop-in 0.3s ease-out;
+}
+
+
+/* =========================
+   TOP GLOW / SHINE
+   ========================= */
+
+.flash-message::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 15%;
+
+    width: 70%;
+    height: 2px;
+
+    background: #f5b900;
+
+    box-shadow:
+        0 0 12px rgba(245, 185, 0, 0.65),
+        0 0 25px rgba(245, 185, 0, 0.25);
+}
+
+
+/* =========================
+   ICON
+   ========================= */
+
+.flash-icon {
+    width: 64px;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    border-radius: 50%;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    border: 1px solid rgba(245, 185, 0, 0.25);
+
+    background: rgba(245, 185, 0, 0.10);
+
+    color: #f5b900;
+
+    box-shadow:
+        0 0 25px rgba(245, 185, 0, 0.10);
+}
+
+
+/* =========================
+   MESSAGE
+   ========================= */
+
+.flash-text {
+    width: 100%;
+
+    margin-bottom: 24px;
+
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 500;
+
+    color: rgba(255, 255, 255, 0.90);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   CLOSE / CONTINUE BUTTON
+   ========================= */
+
+.flash-close {
+    min-width: 130px;
+
+    padding: 10px 22px;
+
+    border: 1px solid rgba(245, 185, 0, 0.35);
+    border-radius: 10px;
+
+    background: rgba(245, 185, 0, 0.10);
+
+    color: #f5b900;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.flash-close:hover {
+    background: rgba(245, 185, 0, 0.18);
+
+    box-shadow:
+        0 0 18px rgba(245, 185, 0, 0.15);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   SUCCESS
+   ========================= */
+
+.flash-message.success {
+    border-color: rgba(34, 197, 94, 0.30);
+}
+
+.flash-message.success .flash-icon {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.30);
+    color: #4ade80;
+}
+
+.flash-message.success::before {
+    background: #22c55e;
+
+    box-shadow:
+        0 0 12px rgba(34, 197, 94, 0.65),
+        0 0 25px rgba(34, 197, 94, 0.25);
+}
+
+.flash-message.success .flash-close {
+    border-color: rgba(34, 197, 94, 0.30);
+    background: rgba(34, 197, 94, 0.10);
+    color: #4ade80;
+}
+
+
+/* =========================
+   ERROR
+   ========================= */
+
+.flash-message.error {
+    border-color: rgba(239, 68, 68, 0.30);
+}
+
+.flash-message.error .flash-icon {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.30);
+    color: #f87171;
+}
+
+.flash-message.error::before {
+    background: #ef4444;
+
+    box-shadow:
+        0 0 12px rgba(239, 68, 68, 0.65),
+        0 0 25px rgba(239, 68, 68, 0.25);
+}
+
+.flash-message.error .flash-close {
+    border-color: rgba(239, 68, 68, 0.30);
+    background: rgba(239, 68, 68, 0.10);
+    color: #f87171;
+}
+
+
+/* =========================
+   WARNING
+   ========================= */
+
+.flash-message.warning {
+    border-color: rgba(245, 185, 0, 0.30);
+}
+
+.flash-message.warning .flash-icon {
+    background: rgba(245, 185, 0, 0.10);
+    border-color: rgba(245, 185, 0, 0.25);
+    color: #f5b900;
+}
+
+
+/* =========================
+   INFO
+   ========================= */
+
+.flash-message.info {
+    border-color: rgba(59, 130, 246, 0.30);
+}
+
+.flash-message.info .flash-icon {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.30);
+    color: #60a5fa;
+}
+
+
+/* =========================
+   ANIMATION
+   ========================= */
+
+@keyframes flash-pop-in {
+
+    from {
+        opacity: 0;
+        transform: scale(0.90);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .flash-message {
+        width: 100%;
+        max-width: 360px;
+
+        padding: 26px 20px 22px;
+
+        border-radius: 18px;
+    }
+
+    .flash-icon {
+        width: 58px;
+        height: 58px;
+
+        font-size: 27px;
+
+        margin-bottom: 17px;
+    }
+
+    .flash-text {
+        font-size: 14px;
+        line-height: 1.55;
+    }
+
+    .flash-close {
+        min-width: 120px;
+
+        padding: 9px 20px;
+    }
+}

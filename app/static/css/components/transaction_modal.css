@@ -1,0 +1,797 @@
+/* =========================================================
+   ABC BANK
+   DEPOSIT TRANSACTION MODAL
+========================================================= */
+
+
+/* =========================================================
+   MODAL
+   Existing modal JS adds/removes .active
+========================================================= */
+
+.transaction-modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    visibility: hidden;
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+
+.transaction-modal.active {
+    visibility: visible;
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.transaction-modal__overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.78);
+}
+
+
+/* =========================================================
+   BOX
+========================================================= */
+
+.transaction-modal__box {
+    position: relative;
+
+    z-index: 1;
+
+    width: min(100%, 480px);
+    max-height: 92vh;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    padding: 26px;
+
+    background: #111111;
+
+    border: 1px solid rgba(245, 185, 0, 0.22);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.55);
+
+    scrollbar-width: thin;
+    scrollbar-color: #444 #111;
+}
+
+
+/* =========================================================
+   CLOSE
+========================================================= */
+
+.transaction-modal__close {
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid #303030;
+    border-radius: 50%;
+
+    background: #191919;
+
+    color: #ffffff;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.transaction-modal__close:hover {
+    color: #f5b900;
+
+    border-color: #f5b900;
+
+    background: #202020;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.transaction-modal__header {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    padding-right: 45px;
+
+    margin-bottom: 22px;
+}
+
+
+.transaction-modal__icon {
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: rgba(245, 185, 0, 0.10);
+
+    border: 1px solid rgba(245, 185, 0, 0.25);
+
+    color: #f5b900;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+.transaction-modal__eyebrow {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #f5b900;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+.transaction-modal__title {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+.transaction-modal__description {
+    margin: 6px 0 0;
+
+    color: #929292;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   ACCOUNT
+========================================================= */
+
+.transaction-modal__account {
+    padding: 18px;
+
+    margin-bottom: 22px;
+
+    background: #181818;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    border-radius: 16px;
+}
+
+
+.transaction-modal__account-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 17px;
+}
+
+
+.transaction-modal__bank-name {
+    color: #f5b900;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+
+.transaction-modal__account-type {
+    color: #858585;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-align: right;
+}
+
+
+.transaction-modal__account-number {
+    margin-bottom: 18px;
+
+    color: #d6d6d6;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}
+
+
+.transaction-modal__account-bottom {
+    padding-top: 14px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+.transaction-modal__balance-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #707070;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+}
+
+
+.transaction-modal__balance {
+    color: #ffffff;
+
+    font-size: 21px;
+}
+
+
+/* =========================================================
+   STEPS
+========================================================= */
+
+.transaction-modal__steps {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    margin-bottom: 22px;
+}
+
+
+.transaction-modal__step-dot {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #1d1d1d;
+
+    border: 1px solid #333333;
+
+    color: #777777;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.25s ease;
+}
+
+
+.transaction-modal__step-dot.is-active {
+    background: #f5b900;
+
+    border-color: #f5b900;
+
+    color: #111111;
+}
+
+
+.transaction-modal__step-line {
+    flex: 1;
+
+    height: 1px;
+
+    margin: 0 8px;
+
+    background: #303030;
+}
+
+
+/* =========================================================
+   SLIDER
+========================================================= */
+
+.transaction-modal__viewport {
+    width: 100%;
+
+    overflow: hidden;
+}
+
+
+.transaction-modal__track {
+    display: flex;
+
+    width: 100%;
+
+    transform: translateX(0);
+
+    transition:
+        transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.transaction-modal__step {
+    width: 100%;
+    min-width: 100%;
+
+    flex: 0 0 100%;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   FIELD
+========================================================= */
+
+.transaction-modal__field {
+    margin-bottom: 20px;
+}
+
+
+.transaction-modal__label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #dddddd;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+.transaction-modal__input-wrap {
+    position: relative;
+}
+
+
+.transaction-modal__input-wrap input {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 14px 15px;
+
+    background: #181818;
+
+    border: 1px solid #303030;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.transaction-modal__input-wrap input:focus {
+    border-color: #f5b900;
+
+    box-shadow:
+        0 0 0 3px rgba(245, 185, 0, 0.08);
+}
+
+
+/* =========================================================
+   CURRENCY
+========================================================= */
+
+.transaction-modal__currency {
+    position: absolute;
+
+    left: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #f5b900;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    pointer-events: none;
+}
+
+
+.transaction-modal__currency + input {
+    padding-left: 38px;
+}
+
+
+/* =========================================================
+   HINT
+========================================================= */
+
+.transaction-modal__hint {
+    margin-top: 7px;
+
+    color: #707070;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   QUICK AMOUNT
+========================================================= */
+
+.transaction-modal__quick {
+    margin-bottom: 20px;
+}
+
+
+.transaction-modal__quick-label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #777777;
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 1.3px;
+}
+
+
+.transaction-modal__quick-list {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 8px;
+}
+
+
+.transaction-modal__quick-button {
+    min-height: 40px;
+
+    border: 1px solid #303030;
+
+    border-radius: 10px;
+
+    background: #181818;
+
+    color: #cfcfcf;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.transaction-modal__quick-button:hover {
+    border-color: #f5b900;
+
+    color: #f5b900;
+}
+
+
+.transaction-modal__quick-button.is-selected {
+    background: rgba(245, 185, 0, 0.10);
+
+    border-color: #f5b900;
+
+    color: #f5b900;
+}
+
+
+/* =========================================================
+   SECURITY
+========================================================= */
+
+.transaction-modal__security {
+    padding: 13px 14px;
+
+    margin-bottom: 18px;
+
+    background: #171717;
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    border-radius: 11px;
+}
+
+
+.transaction-modal__security-title {
+    margin-bottom: 4px;
+
+    color: #f5b900;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+}
+
+
+.transaction-modal__security-text {
+    color: #777777;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   TPIN
+========================================================= */
+
+.transaction-modal__tpin-icon {
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 3px auto 18px;
+
+    background: rgba(245, 185, 0, 0.09);
+
+    border: 1px solid rgba(245, 185, 0, 0.20);
+
+    border-radius: 16px;
+
+    font-size: 24px;
+}
+
+
+.transaction-modal__tpin input {
+    text-align: center;
+
+    letter-spacing: 8px;
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.transaction-modal__button {
+    width: 100%;
+
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.transaction-modal__button:active {
+    transform: scale(0.98);
+}
+
+
+.transaction-modal__button--primary {
+    border: 1px solid #f5b900;
+
+    background: #f5b900;
+
+    color: #111111;
+}
+
+
+.transaction-modal__button--primary:hover {
+    background: #ffc928;
+
+    border-color: #ffc928;
+}
+
+
+.transaction-modal__button--secondary {
+    margin-bottom: 9px;
+
+    border: 1px solid #333333;
+
+    background: #181818;
+
+    color: #cccccc;
+}
+
+
+.transaction-modal__button--secondary:hover {
+    background: #202020;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.transaction-modal__footer {
+    margin-top: 20px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+    color: #626262;
+
+    font-size: 10px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 520px) {
+
+    .transaction-modal {
+        padding: 10px;
+    }
+
+
+    .transaction-modal__box {
+        width: 100%;
+
+        max-height: 94vh;
+
+        padding: 20px;
+
+        border-radius: 18px;
+    }
+
+
+    .transaction-modal__title {
+        font-size: 20px;
+    }
+
+
+    .transaction-modal__description {
+        font-size: 12px;
+    }
+
+
+    .transaction-modal__account {
+        padding: 15px;
+    }
+
+
+    .transaction-modal__account-number {
+        font-size: 13px;
+
+        letter-spacing: 1.5px;
+    }
+
+
+    .transaction-modal__balance {
+        font-size: 19px;
+    }
+
+
+    .transaction-modal__quick-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    .transaction-modal__quick-button {
+        min-height: 42px;
+    }
+
+
+    .transaction-modal__button {
+        min-height: 46px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .transaction-modal__box {
+        padding: 16px;
+    }
+
+
+    .transaction-modal__account-number {
+        font-size: 11px;
+
+        letter-spacing: 1px;
+    }
+
+
+    .transaction-modal__balance {
+        font-size: 17px;
+    }
+
+}

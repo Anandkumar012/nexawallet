@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}ABC Bank{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/footer.css') }}">
+
+    <link rel="stylesheet" 
+          href="{{ url_for('static' , filename='css/base.css') }}">
+    
+    <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/components/transaction_modal.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/components/processing.css') }}"
+>
+          
+    {% block page_css %}{% endblock %}
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <header>
+
+
+        <div class="logo">
+
+            <h1>🏦 ABC Bank</h1>
+
+            <span>
+                Secure Banking, Better Living
+            </span>
+
+        </div>
+
+
+        <div class="search">
+
+            <input
+                type="search"
+                placeholder="Search transactions, accounts, payee..."
+            >
+
+        </div>
+
+
+        <div class="profile-mini">
+
+            <strong>
+                👤 {{ account.customer.name }}
+            </strong>
+
+            <span>
+                Customer ID: {{ account.customer.customer_id }}
+            </span>
+
+        </div>
+
+
+        <!-- MENU -->
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
+
+    </header>
+
+
+    <!-- BACKGROUND OVERLAY -->
+
+    <div
+        class="mobile-overlay"
+        id="mobileOverlay">
+    </div>
+
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+
+    <div class="layout">
+
+
+        <main>
+          
+          {% block content %}{% endblock %}
+
+        </main>
+
+
+    </div>
+
+
+    <!-- =========================
+         RIGHT SIDEBAR
+    ========================= -->
+
+    <aside id="navLinks">
+
+
+        <a href="{{ url_for("app.dashboard") }}" class="nav-item {% if request.endpoint == 'app.dashboard'and not request.args.get('modal') %}active{% endif %}">
+            ▦ &nbsp; Dashboard
+        </a>
+
+
+        <a href="#" class="nav-item">
+            ▣ &nbsp; Accounts
+        </a>
+
+
+        <a href="{{ url_for('app.dashboard', modal='transfer') }}"
+        class="nav-item {% if request.args.get('modal') == 'transfer' %}active{% endif %}">
+            ➤ &nbsp; Send Money
+        </a>
+
+
+        <a
+        href="{{ url_for('app.dashboard', modal='deposit') }}"
+        class="nav-item {% if request.args.get('modal') == 'deposit' %}active{% endif %}"
+        >
+          ↓ &nbsp; Deposit
+        </a>
+
+
+        <a href="{{ url_for('app.dashboard', modal='withdraw') }}"
+        class="nav-item {% if request.args.get('modal') == 'withdraw' %}active{% endif %}">
+            ↑ &nbsp; Withdraw
+        </a>
+
+
+        <a href="#" class="nav-item">
+            ⇄ &nbsp; Transactions
+        </a>
+
+
+        <a href="{{ url_for("app.beneficiaries") }}" class="nav-item {% if request.endpoint == 'app.beneficiaries' %}active{% endif %}">
+            ♧ &nbsp; Beneficiaries
+        </a>
+
+
+        <a href="{{ url_for("app.cards") }}" class="nav-item {% if request.endpoint == 'app.cards' %}active{% endif %}">
+            ▣ &nbsp; Cards
+        </a>
+
+
+        <a href="{{ url_for("app.profile") }}" class="nav-item {% if request.endpoint == 'app.profile' %}active{% endif %}">
+            ♙ &nbsp; Profile
+        </a>
+
+
+        <a href="#" class="nav-item">
+            ⚙ &nbsp; Settings
+        </a>
+
+
+        <a href="#" class="nav-item">
+            ♧ &nbsp; Help & Support
+        </a>
+
+
+        <a href="{{ url_for('public.hero') }}" class="nav-item">
+            ↪ &nbsp; Logout
+        </a>
+
+
+        <div class="secure-box">
+
+            <div>
+                🛡️
+            </div>
+
+            <h3>
+                100% Secure
+            </h3>
+
+            <p>
+                Your personal information is protected
+                by ABC Bank security systems.
+            </p>
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        {% include "components/footer.html" %}
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script src="{{ url_for('static' , filename='js/base.js') }}"></script>
+    
+    <script src="{{ url_for('static', filename='js/modal.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/components/transaction_modal.js') }}"></script>
+<script src="{{ url_for('static', filename='js/components/processing.js') }}"></script>
+    
+    
+    {% block page_js %}{% endblock %}
+
+</body>
+
+</html>

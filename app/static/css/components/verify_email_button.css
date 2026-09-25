@@ -1,0 +1,142 @@
+/* =========================
+   VERIFY EMAIL BUTTON
+========================= */
+
+.verify-email-button-wrapper {
+    display: inline-flex;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.verify-email-btn {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 100px;
+    height: 42px;
+
+    padding: 0 18px;
+
+    border: 1px solid #f5b900;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #f5b900;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================
+   HOVER
+========================= */
+
+.verify-email-btn:hover:not(:disabled) {
+    background: #f5b900;
+    color: #111;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 18px rgba(245, 185, 0, 0.25);
+}
+
+
+/* =========================
+   ACTIVE
+========================= */
+
+.verify-email-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+
+/* =========================
+   DISABLED
+========================= */
+
+.verify-email-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* =========================
+   LOADING
+========================= */
+
+.verify-email-btn.loading {
+    cursor: wait;
+}
+
+
+/* =========================
+   SPINNER
+========================= */
+
+.verify-email-spinner {
+    display: none;
+
+    width: 13px;
+    height: 13px;
+
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+
+    border-radius: 50%;
+}
+
+
+/* Show spinner while loading */
+
+.verify-email-btn.loading
+.verify-email-spinner {
+    display: inline-block;
+
+    animation:
+        verifyEmailSpin
+        0.7s linear infinite;
+}
+
+
+@keyframes verifyEmailSpin {
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+
+    .verify-email-btn {
+        min-width: 90px;
+        height: 40px;
+
+        padding: 0 15px;
+
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,47 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        <!-- Background blocker -->
+        <div class="flash-overlay"></div>
+
+        <!-- Flash messages -->
+        <div class="flash-container">
+
+            {% for category, message in messages %}
+
+                <div class="flash-message {{ category }}">
+
+                    <div class="flash-icon">
+                        {% if category == "success" %}
+                            ✓
+                        {% elif category == "error" %}
+                            !
+                        {% elif category == "warning" %}
+                            ⚠
+                        {% else %}
+                            i
+                        {% endif %}
+                    </div>
+
+                    <div class="flash-text">
+                        {{ message }}
+                    </div>
+
+                    <button
+                        type="button"
+                        class="flash-close"
+                        aria-label="Close"
+                    >
+                        Continue
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+{% endwith %}

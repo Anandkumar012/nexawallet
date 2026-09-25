@@ -1,0 +1,557 @@
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --gold: #f5b900;
+            --border: #292929;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            height: 92px;
+
+            border-bottom: 1px solid #222;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 25px;
+
+            gap: 20px;
+        }
+
+
+        /* =========================
+           LOGO
+        ========================= */
+
+        .logo {
+            min-width: 300px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+        }
+
+        .logo span {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search {
+            flex: 1;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .search input {
+            width: 100%;
+
+            padding: 15px 20px;
+
+            border: 1px solid #292929;
+
+            border-radius: 12px;
+
+            background: #0b0b0b;
+
+            color: white;
+
+            outline: none;
+        }
+
+
+        /* =========================
+           PROFILE
+        ========================= */
+
+        .profile-mini {
+            border: 1px solid #292929;
+
+            border-radius: 14px;
+
+            padding: 12px 18px;
+
+            min-width: 220px;
+        }
+
+        .profile-mini strong {
+            display: block;
+        }
+
+        .profile-mini span {
+            color: #999;
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           MENU BUTTON
+        ========================= */
+
+        .menu-toggle {
+
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            padding: 0;
+
+            border: 1px solid rgba(214, 168, 79, 0.35);
+
+            border-radius: 10px;
+
+            background: rgba(214, 168, 79, 0.06);
+
+            color: var(--gold);
+
+            font-size: 21px;
+
+            line-height: 1;
+
+            cursor: pointer;
+
+            transition: 0.25s;
+        }
+
+        .menu-toggle:hover {
+
+            background: rgba(214, 168, 79, 0.12);
+
+            border-color: var(--gold);
+        }
+
+
+        /* =========================
+           MAIN LAYOUT
+        ========================= */
+
+        .layout {
+            width: 100%;
+            margin-bottom: 0;
+            display: flex;
+        }
+
+        .layout main {
+            padding-bottom: 0;
+        }
+
+        footer {
+            margin-top: 0;
+        }
+
+
+        main {
+
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 25px;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           SIDEBAR DRAWER
+        ========================= */
+
+        aside {
+
+            position: fixed;
+
+            top: 92px;
+            right: 0;
+
+            width: 300px;
+
+            height: calc(100vh - 92px);
+
+            padding: 20px 12px;
+
+            background: rgba(8, 8, 8, 0.96);
+
+            border-left: 1px solid #292929;
+
+            overflow-y: auto;
+
+            z-index: 10000;
+
+            transform: translateX(100%);
+
+            transition: transform 0.25s ease;
+
+            backdrop-filter: blur(12px);
+
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+
+        /* Drawer open */
+
+        aside.active {
+            transform: translateX(0);
+        }
+
+
+        /* =========================
+           NAV ITEMS
+        ========================= */
+
+        .nav-item {
+
+            display: block;
+
+            padding: 15px 20px;
+
+            margin-bottom: 6px;
+
+            border-radius: 12px;
+
+            color: #aaa;
+
+            text-decoration: none;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease,
+                border-right 0.2s ease,
+                transform 0.2s ease;
+        }
+
+
+        .nav-item:hover {
+
+            background: #151515;
+
+            color: white;
+        }
+
+
+        .nav-item.active {
+
+            background: #15100a;
+
+            color: #f5b900;
+
+            border-right: 3px solid #f5b900;
+
+            transform: translateX(-2px);
+        }
+
+
+        /* =========================
+           SECURITY BOX
+        ========================= */
+
+        .secure-box {
+
+            margin-top: 70px;
+
+            padding: 20px;
+
+            border: 1px solid #292929;
+
+            border-radius: 15px;
+
+            background: #080808;
+        }
+
+
+        .secure-box h3 {
+
+            color: #8ee45d;
+
+            margin: 8px 0;
+        }
+
+
+        .secure-box p {
+
+            color: #a0a0a0;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            letter-spacing: 0.25px;
+        }
+
+        /* =========================
+           OVERLAY
+        ========================= */
+
+        .mobile-overlay {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+
+            background: rgba(0, 0, 0, 0.38);
+
+            backdrop-filter: blur(4px);
+
+            -webkit-backdrop-filter: blur(4px);
+
+            z-index: 9999;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition:
+                opacity 0.25s ease,
+                visibility 0.25s ease;
+        }
+
+
+        .mobile-overlay.active {
+
+            opacity: 1;
+
+            visibility: visible;
+        }
+
+
+        /* =========================
+           TABLET
+        ========================= */
+
+        @media (max-width: 1000px) {
+
+            .logo {
+                min-width: 200px;
+            }
+
+            aside {
+                width: 280px;
+            }
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 750px) {
+
+
+            /* HEADER */
+
+            header {
+
+                height: 68px;
+
+                padding: 0 10px;
+
+                gap: 7px;
+            }
+
+
+            /* LOGO */
+
+            .logo {
+
+                min-width: 0;
+
+                flex: 1;
+
+                overflow: hidden;
+            }
+
+
+            .logo h1 {
+
+                font-size: 17px;
+
+                white-space: nowrap;
+            }
+
+
+            .logo span {
+                display: none;
+            }
+
+
+            /* SEARCH */
+
+            .search {
+                display: none;
+            }
+
+
+            /* PROFILE */
+
+            .profile-mini {
+
+                width: 105px;
+
+                min-width: 105px;
+
+                max-width: 105px;
+
+                padding: 6px 8px;
+
+                border-radius: 9px;
+
+                overflow: hidden;
+            }
+
+
+            .profile-mini strong {
+
+                display: block;
+
+                font-size: 10px;
+
+                white-space: nowrap;
+
+                overflow: hidden;
+
+                text-overflow: ellipsis;
+            }
+
+
+            .profile-mini span {
+
+                display: block;
+
+                font-size: 7px;
+
+                white-space: nowrap;
+
+                overflow: hidden;
+
+                text-overflow: ellipsis;
+            }
+
+
+            /* MENU BUTTON */
+
+            .menu-toggle {
+
+                width: 36px;
+
+                height: 36px;
+
+                font-size: 18px;
+            }
+
+
+            /* MAIN */
+
+            main {
+
+                width: 100%;
+
+                padding: 15px 12px;
+            }
+
+
+            /* =========================
+               MOBILE DRAWER
+            ========================= */
+
+            aside {
+
+                top: 68px;
+
+                width: 50vw;
+
+                min-width: 220px;
+
+                max-width: 280px;
+
+                height: calc(100vh - 68px);
+
+                padding: 15px 10px;
+            }
+
+
+            /* NAV */
+
+            .nav-item {
+
+                padding: 12px;
+
+                margin-bottom: 4px;
+
+                font-size: 12px;
+
+                border-radius: 10px;
+            }
+
+
+            .nav-item.active {
+
+                border-right-width: 3px;
+            }
+
+
+            /* SECURITY */
+
+            .secure-box {
+
+                margin-top: 25px;
+
+                padding: 13px;
+            }
+
+
+            .secure-box h3 {
+
+                font-size: 14px;
+
+                margin: 6px 0;
+            }
+
+
+            .secure-box p {
+
+                font-size: 10px;
+
+                line-height: 1.5;
+            }
+
+
+            /* SECURITY NOTE */
+
+            .security-note {
+
+                padding: 15px;
+
+                font-size: 11px;
+
+                line-height: 1.5;
+            }
+
+        }

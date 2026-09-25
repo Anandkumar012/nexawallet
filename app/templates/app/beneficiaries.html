@@ -1,0 +1,1320 @@
+{% extends "base.html" %}
+
+{% block title %}Beneficiaries — ABC Bank{% endblock %}
+
+
+{% block page_css %}
+
+<style>
+
+/* =========================================================
+   BENEFICIARY PAGE
+========================================================= */
+
+.beneficiary-page {
+    min-height: calc(100vh - 80px);
+    padding: 35px 20px 70px;
+    color: #f5f5f5;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.beneficiary-header {
+    max-width: 1100px;
+    margin: 0 auto 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.beneficiary-eyebrow {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #f5b900;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.beneficiary-header h1 {
+    margin: 0 0 7px;
+
+    color: #ffffff;
+
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.1;
+}
+
+.beneficiary-header p {
+    margin: 0;
+
+    color: #777;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   ADD BUTTON
+========================================================= */
+
+.add-beneficiary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-width: 175px;
+    height: 48px;
+
+    padding: 0 20px;
+
+    border: 1px solid rgba(245, 185, 0, .45);
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f5b900,
+            #d99e00
+        );
+
+    color: #080808;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(245, 185, 0, .10);
+
+    transition: .25s ease;
+}
+
+.add-beneficiary-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 35px rgba(245, 185, 0, .20);
+}
+
+.add-beneficiary-btn span:first-child {
+    font-size: 22px;
+    line-height: 1;
+}
+
+
+/* =========================================================
+   INFO STRIP
+========================================================= */
+
+.beneficiary-info {
+    max-width: 1100px;
+
+    margin: 0 auto 28px;
+
+    padding: 14px 17px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    border: 1px solid #222;
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(245,185,0,.055),
+            rgba(255,255,255,.015)
+        );
+}
+
+.beneficiary-info-icon {
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: rgba(245,185,0,.09);
+
+    color: #f5b900;
+
+    font-size: 15px;
+}
+
+.beneficiary-info p {
+    margin: 0;
+
+    color: #777;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   BENEFICIARY GRID
+========================================================= */
+
+.beneficiary-grid {
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+/* =========================================================
+   BENEFICIARY CARD
+========================================================= */
+
+.beneficiary-card {
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 190px;
+
+    padding: 22px;
+
+    border: 1px solid #272727;
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(245,185,0,.08),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #151515,
+            #0b0b0b
+        );
+
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.25);
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.beneficiary-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: -100px;
+    right: -100px;
+
+    width: 200px;
+    height: 200px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(245,185,0,.08),
+            transparent 65%
+        );
+
+    pointer-events: none;
+}
+
+.beneficiary-card:hover {
+    transform:
+        translateY(-6px)
+        rotateX(1deg);
+
+    border-color:
+        rgba(245,185,0,.35);
+
+    box-shadow:
+        0 25px 55px rgba(0,0,0,.45),
+        0 0 35px rgba(245,185,0,.04);
+}
+
+
+/* =========================================================
+   CARD TOP
+========================================================= */
+
+.beneficiary-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.beneficiary-user {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+}
+
+.beneficiary-avatar {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(245,185,0,.22);
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(245,185,0,.13),
+            rgba(245,185,0,.025)
+        );
+
+    color: #f5b900;
+
+    font-size: 19px;
+
+    box-shadow:
+        inset 0 0 20px rgba(245,185,0,.025);
+
+    animation: beneficiaryFloat 4s ease-in-out infinite;
+}
+
+.beneficiary-name {
+    margin: 0 0 5px;
+
+    color: #f2f2f2;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.beneficiary-type {
+    color: #666;
+
+    font-size: 9px;
+
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   VERIFIED BADGE
+========================================================= */
+
+.verified-badge {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 6px 9px;
+
+    border: 1px solid rgba(112,196,90,.18);
+    border-radius: 20px;
+
+    background: rgba(112,196,90,.06);
+
+    color: #78c968;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.verified-dot {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #78c968;
+
+    box-shadow:
+        0 0 8px rgba(120,201,104,.7);
+}
+
+
+/* =========================================================
+   ACCOUNT DETAILS
+========================================================= */
+
+.beneficiary-details {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+}
+
+.beneficiary-detail {
+    padding: 11px 12px;
+
+    border: 1px solid #202020;
+    border-radius: 10px;
+
+    background: rgba(255,255,255,.018);
+}
+
+.beneficiary-detail span {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #555;
+
+    font-size: 8px;
+
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.beneficiary-detail strong {
+    color: #d9d9d9;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   CARD ACTIONS
+========================================================= */
+
+.beneficiary-actions {
+    display: flex;
+
+    gap: 9px;
+}
+
+.beneficiary-transfer {
+    flex: 1;
+
+    height: 40px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #f5b900;
+
+    color: #050505;
+
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.beneficiary-transfer:hover {
+    background: #ffc928;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(245,185,0,.13);
+}
+
+.beneficiary-remove {
+    width: 42px;
+
+    height: 40px;
+
+    border: 1px solid #292929;
+    border-radius: 9px;
+
+    background: #101010;
+
+    color: #666;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.beneficiary-remove:hover {
+    border-color: rgba(220,80,80,.4);
+
+    color: #e87979;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.beneficiary-empty {
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    padding: 65px 25px;
+
+    text-align: center;
+
+    border: 1px dashed #292929;
+    border-radius: 20px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(245,185,0,.035),
+            transparent 55%
+        );
+}
+
+.empty-icon {
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(245,185,0,.18);
+    border-radius: 18px;
+
+    background: rgba(245,185,0,.05);
+
+    color: #f5b900;
+
+    font-size: 25px;
+}
+
+.beneficiary-empty h2 {
+    margin: 0 0 8px;
+
+    color: #ddd;
+
+    font-size: 19px;
+}
+
+.beneficiary-empty p {
+    max-width: 430px;
+
+    margin: 0 auto 22px;
+
+    color: #666;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   ADD MODAL
+========================================================= */
+
+.beneficiary-modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 10000;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.beneficiary-modal.active {
+    display: flex;
+}
+
+.beneficiary-modal-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0,0,0,.78);
+
+    backdrop-filter: blur(4px);
+}
+
+.beneficiary-modal-box {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+    max-width: 460px;
+
+    padding: 30px;
+
+    border: 1px solid #292929;
+    border-radius: 20px;
+
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            #211900,
+            #0d0d0d 32%,
+            #080808 75%
+        );
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.75);
+
+    animation: beneficiaryModalIn .28s ease;
+}
+
+.beneficiary-modal-close {
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid #303030;
+    border-radius: 9px;
+
+    background: #0c0c0c;
+
+    color: #777;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.beneficiary-modal-close:hover {
+    color: #f5b900;
+
+    border-color: #f5b900;
+
+    transform: rotate(90deg);
+}
+
+.beneficiary-modal h2 {
+    margin: 0 0 7px;
+
+    color: #f4f4f4;
+
+    font-size: 24px;
+}
+
+.beneficiary-modal-subtitle {
+    margin: 0 0 25px;
+
+    color: #666;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.beneficiary-form-group {
+    margin-bottom: 18px;
+}
+
+.beneficiary-form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #ddd;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.beneficiary-input {
+    width: 100%;
+    height: 52px;
+
+    padding: 0 15px;
+
+    border: 1px solid #303030;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #0d0d0d;
+
+    color: #fff;
+
+    font-size: 14px;
+
+    transition: .2s ease;
+}
+
+.beneficiary-input::placeholder {
+    color: #777;
+
+    opacity: 1;
+}
+
+.beneficiary-input:focus {
+    border-color: #f5b900;
+
+    box-shadow:
+        0 0 0 3px rgba(245,185,0,.06);
+}
+
+
+/* WTForms ERRORS */
+
+.beneficiary-errors {
+    margin-top: 7px;
+}
+
+.beneficiary-errors span {
+    display: block;
+
+    color: #e87878;
+
+    font-size: 10px;
+
+    margin-bottom: 3px;
+}
+
+
+/* =========================================================
+   SECURITY NOTE
+========================================================= */
+
+.beneficiary-security {
+    display: flex;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    margin-bottom: 18px;
+
+    border: 1px solid #20331a;
+    border-radius: 10px;
+
+    background: #0b1109;
+}
+
+.beneficiary-security-icon {
+    flex-shrink: 0;
+
+    color: #8ee45d;
+
+    font-size: 15px;
+}
+
+.beneficiary-security p {
+    margin: 0;
+
+    color: #666;
+
+    font-size: 9px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   MODAL SUBMIT
+========================================================= */
+
+.beneficiary-submit {
+    width: 100%;
+    height: 50px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #f5b900;
+
+    color: #050505;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.beneficiary-submit:hover {
+    background: #ffc928;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(245,185,0,.14);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes beneficiaryFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes beneficiaryModalIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(18px)
+            scale(.96);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+
+    .beneficiary-page {
+        padding: 25px 14px 50px;
+    }
+
+    .beneficiary-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .add-beneficiary-btn {
+        width: 100%;
+    }
+
+    .beneficiary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .beneficiary-modal {
+        padding: 12px;
+    }
+
+    .beneficiary-modal-box {
+        padding: 26px 19px;
+
+        border-radius: 17px;
+    }
+}
+
+
+@media (max-width: 430px) {
+
+    .beneficiary-details {
+        grid-template-columns: 1fr;
+    }
+
+    .beneficiary-card {
+        padding: 18px;
+    }
+
+    .beneficiary-card-top {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="beneficiary-page">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <div class="beneficiary-header">
+
+        <div>
+
+            <span class="beneficiary-eyebrow">
+                Payments
+            </span>
+
+            <h1>
+                Beneficiaries
+            </h1>
+
+            <p>
+                Manage your trusted transfer recipients.
+            </p>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="add-beneficiary-btn"
+            id="openBeneficiaryModal"
+        >
+            <span>+</span>
+            <span>Add Beneficiary</span>
+        </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         INFO
+    ====================================================== -->
+
+    <div class="beneficiary-info">
+
+        <div class="beneficiary-info-icon">
+            ✓
+        </div>
+
+        <p>
+            Add a verified account once and transfer money
+            quickly without entering the account number every time.
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         BENEFICIARY LIST
+    ====================================================== -->
+
+    {% if beneficiaries %}
+
+        <div class="beneficiary-grid">
+
+            {% for beneficiary in beneficiaries %}
+
+                <div class="beneficiary-card">
+
+                    <div class="beneficiary-card-top">
+
+                        <div class="beneficiary-user">
+
+                            <div class="beneficiary-avatar">
+                                👤
+                            </div>
+
+                            <div>
+
+                                <h3 class="beneficiary-name">
+                                Anand Kumar
+                                </h3>
+
+                                <div class="beneficiary-type">
+                                    Verified Beneficiary
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="verified-badge">
+
+                            <span class="verified-dot"></span>
+
+                            Verified
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="beneficiary-details">
+
+                        <div class="beneficiary-detail">
+
+                            <span>
+                                Account Number
+                            </span>
+
+                            <strong>
+                                ••••••••{{ beneficiary.beneficiary_account_number[-4:] }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="beneficiary-detail">
+
+                            <span>
+                                Contact
+                            </span>
+
+                            <strong>
+                                91+ xxxxxx4665
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="beneficiary-actions">
+
+                        <a
+                            href="#"
+                            class="beneficiary-transfer"
+                        >
+                            Transfer Money →
+                        </a>
+
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('app.remove_beneficiary' , beneficiary_id=beneficiary.beneficiary_id)
+                            }}"
+                        >
+
+                            <button
+                                type="submit"
+                                class="beneficiary-remove"
+                                title="Remove beneficiary"
+                            >
+                                ×
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+        <!-- =================================================
+             EMPTY STATE
+        ================================================== -->
+
+        <div class="beneficiary-empty">
+
+            <div class="empty-icon">
+                +
+            </div>
+
+            <h2>
+                No beneficiaries yet
+            </h2>
+
+            <p>
+                Add a trusted receiver using their account number.
+                Once verified, they'll appear here for faster transfers.
+            </p>
+
+            <button
+                type="button"
+                class="add-beneficiary-btn"
+                id="openBeneficiaryModalEmpty"
+            >
+                <span>+</span>
+                <span>Add Beneficiary</span>
+            </button>
+
+        </div>
+
+    {% endif %}
+
+
+</div>
+
+
+<!-- =========================================================
+     ADD BENEFICIARY MODAL
+========================================================= -->
+
+<div
+    class="beneficiary-modal"
+    id="beneficiaryModal"
+    aria-hidden="true"
+>
+
+    <div
+        class="beneficiary-modal-overlay"
+        id="beneficiaryModalOverlay"
+    ></div>
+
+
+    <div class="beneficiary-modal-box">
+
+        <button
+            type="button"
+            class="beneficiary-modal-close"
+            id="closeBeneficiaryModal"
+            aria-label="Close"
+        >
+            ×
+        </button>
+
+
+        <span class="beneficiary-eyebrow">
+            New Recipient
+        </span>
+
+
+        <h2>
+            Add Beneficiary
+        </h2>
+
+
+        <p class="beneficiary-modal-subtitle">
+            Enter the receiver's account number.
+            We'll verify the account before adding it.
+        </p>
+
+
+        <!-- ================================================
+             WTForms
+        ================================================= -->
+
+        <form
+            method="POST"
+            action="{{ url_for('app.beneficiaries') }}"
+        >
+
+            {{ form.hidden_tag() }}
+
+
+            <div class="beneficiary-form-group">
+
+                {{ form.receiver_account.label }}
+                
+                {{ form.receiver_account(
+                class="beneficiary-input"
+                ) }}
+
+{% if form.receiver_account.errors %}
+
+    <div class="beneficiary-errors">
+
+        {% for error in form.receiver_account.errors %}
+
+            <span>
+                {{ error }}
+            </span>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
+
+</div>
+
+
+<div class="beneficiary-security">
+
+    <div class="beneficiary-security-icon">
+        🔒
+    </div>
+
+    <p>
+        Account details are verified securely on the
+        server. Never share your banking password or PIN.
+    </p>
+
+</div>
+
+
+<button
+    type="submit"
+    class="beneficiary-submit"
+>
+    Verify & Add Beneficiary
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const modal =
+        document.getElementById("beneficiaryModal");
+
+    const openButton =
+        document.getElementById("openBeneficiaryModal");
+
+    const openEmptyButton =
+        document.getElementById("openBeneficiaryModalEmpty");
+
+    const closeButton =
+        document.getElementById("closeBeneficiaryModal");
+
+    const overlay =
+        document.getElementById("beneficiaryModalOverlay");
+
+
+    function openModal() {
+
+        if (!modal) {
+            return;
+        }
+
+        modal.classList.add("active");
+
+        modal.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        document.body.style.overflow = "hidden";
+    }
+
+
+    function closeModal() {
+
+        if (!modal) {
+            return;
+        }
+
+        modal.classList.remove("active");
+
+        modal.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        document.body.style.overflow = "";
+    }
+
+
+    if (openButton) {
+
+        openButton.addEventListener(
+            "click",
+            openModal
+        );
+
+    }
+
+
+    if (openEmptyButton) {
+
+        openEmptyButton.addEventListener(
+            "click",
+            openModal
+        );
+
+    }
+
+
+    if (closeButton) {
+
+        closeButton.addEventListener(
+            "click",
+            closeModal
+        );
+
+    }
+
+
+    if (overlay) {
+
+        overlay.addEventListener(
+            "click",
+            closeModal
+        );
+
+    }
+
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (event.key === "Escape") {
+                closeModal();
+            }
+
+        }
+    );
+
+});
+
+</script>
+
+{% endblock %}

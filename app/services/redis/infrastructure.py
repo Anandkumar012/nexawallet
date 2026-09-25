@@ -1,0 +1,123 @@
+import json
+import logging
+import os
+
+import redis
+from redis.exceptions import RedisError
+
+
+logger = logging.getLogger(__name__)
+
+
+# ---------------------------------------------------------
+# Redis Configuration
+# ---------------------------------------------------------
+
+REDIS_HOST = os.getenv("REDIS_HOST", "127.0.0.1")
+REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
+REDIS_PASSWORD = os.getenv("REDIS_PASSWORD")
+
+REDIS_CONNECT_TIMEOUT = float(
+    os.getenv("REDIS_CONNECT_TIMEOUT", "2")
+)
+
+REDIS_SOCKET_TIMEOUT = float(
+    os.getenv("REDIS_SOCKET_TIMEOUT", "2")
+)
+
+
+# ---------------------------------------------------------
+# Redis Client
+# ---------------------------------------------------------
+
+redis_client = redis.Redis(
+    host=REDIS_HOST,
+    port=REDIS_PORT,
+    password=REDIS_PASSWORD,
+    decode_responses=True,
+
+    socket_connect_timeout=REDIS_CONNECT_TIMEOUT,
+    socket_timeout=REDIS_SOCKET_TIMEOUT,
+
+    health_check_interval=30,
+)
+
+
+# ---------------------------------------------------------
+# Set Data
+# ---------------------------------------------------------
+
+def set_data(key, value, ex=None):
+    """
+    Store JSON-serializable data in Redis.
+    """
+
+    if not key:
+        return False
+
+    if ex is not None:
+        if not isinstance(ex, int) or ex <= 0:
+            return False
+
+    try:
+        serialized_value = json.dumps(
+            value,
+            separators=(",", ":")
+        )
+
+        return bool(
+            redis_client.set(
+                name=key,
+                value=serialized_value,
+                ex=ex
+            )
+        )
+
+    except (TypeError, ValueError):
+        logger.exception(
+            "Failed to serialize Redis value for key: %s",
+            key
+        )
+        return False
+
+    except RedisError:
+        logger.exception(
+            "Redis SET operation failed for key: %s",
+            key
+        )
+        return False
+
+
+# ---------------------------------------------------------
+# Get Data
+# ---------------------------------------------------------
+
+def get_data(key):
+    """
+    Retrieve JSON data from Redis.
+    """
+
+    if not key:
+        return None
+
+    try:
+        value = redis_client.get(key)
+
+        if value is None:
+            return None
+
+        return json.loads(value)
+
+    except json.JSONDecodeError:
+        logger.exception(
+            "Invalid JSON stored in Redis for key: %s",
+            key
+        )
+        return None
+
+    except RedisError:
+        logger.exception(
+            "Redis GET operation failed for key: %s",
+            key
+        )
+        return None

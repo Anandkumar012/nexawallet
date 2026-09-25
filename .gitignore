@@ -1,0 +1,19 @@
+# Environment variables / secrets
+.env
+
+# Virtual environments
+abc_bank_venv/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database
+*.db
+instance/
+
+# Redis
+dump.rdb
+

@@ -1,0 +1,630 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — ABC Bank{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static' , filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+
+    <!-- =========================
+         PROFILE HEADER
+    ========================= -->
+
+    <div class="profile-header">
+
+        <h1>
+            My Profile
+        </h1>
+
+        <p>
+            Manage your personal information, account details
+            and security settings.
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         PROFILE OVERVIEW
+    ========================= -->
+
+    <section class="profile-overview">
+
+        <div class="profile-avatar">
+            👤
+        </div>
+
+        <div>
+
+            <div class="profile-name">
+                {{ account.customer.name | title}}
+            </div>
+
+            <div class="profile-customer">
+                Account No · {{ account.account_number }}
+            </div>
+
+        </div>
+
+        <div class="profile-status">
+            ● {{ account.account_status | title }}
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PERSONAL + ACCOUNT
+    ========================= -->
+
+    <div class="profile-grid">
+
+
+        <!-- PERSONAL INFORMATION -->
+
+        <section class="profile-section">
+
+            <h2>
+                Personal Information
+            </h2>
+
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Full Name
+                </div>
+
+                <div class="info-value">
+                    {{ account.customer.name | title}}
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Email Address
+                </div>
+
+                <div class="info-value">
+                    {{ account.contact.email }}
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Mobile Number
+                </div>
+
+                <div class="info-value">
+                    +91 ••••••{{ account.contact.phone[-4:] }}
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Date of Birth
+                </div>
+
+                <div class="info-value">
+                    {{ account.customer.date_of_birth }}
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Address
+                </div>
+
+                <div class="info-value">
+                    {{ account.contact.address }}
+                </div>
+
+            </div>
+
+
+            <a href="#" class="action-link">
+                Edit Personal Information
+            </a>
+
+        </section>
+
+
+        <!-- ACCOUNT INFORMATION -->
+
+        <section class="profile-section">
+
+            <h2>
+                Account Information
+            </h2>
+
+
+            <div class="detail-card">
+
+                <div class="detail-card-header">
+
+                    <strong>
+                        {{ account.account_type | title}} Account
+                    </strong>
+
+                    <span class="active-status">
+                        ● {{ account.account_status | title }}
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <div class="info-label">
+                        Account Number
+                    </div>
+
+                    <div class="info-value">
+                        •••• •••• {{ account.account_number[-4:] }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <div class="info-label">
+                        Account Type
+                    </div>
+
+                    <div class="info-value">
+                        {{ account.account_type | title }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <div class="info-label">
+                        Branch
+                    </div>
+
+                    <div class="info-value">
+                        {{ account.branch }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <div class="info-label">
+                        IFSC Code
+                    </div>
+
+                    <div class="info-value">
+                        None
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!--
+            Current Account hone par Flask/Jinja se
+            ye section conditionally dikha sakte ho:
+
+            {% if account.account_type == "Current" %}
+
+                Business Name
+                GSTIN
+
+            {% endif %}
+            -->
+
+        </section>
+
+    </div>
+
+
+    <!-- =========================
+         BUSINESS DETAILS
+         CURRENT ACCOUNT ONLY
+    ========================= -->
+
+<!--
+
+    {% if account.account_type == "Current" %}
+
+    <section class="profile-section"
+             style="margin-bottom:42px;">
+
+        <h2>
+            Business Information
+        </h2>
+
+        <div class="detail-card">
+
+            <div class="info-row">
+                <div class="info-label">
+                    Business Name
+                </div>
+
+                <div class="info-value">
+                    {{ account.business_name }}
+                </div>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label">
+                    GSTIN
+                </div>
+
+                <div class="info-value">
+                    {{ account.gstin }}
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+-->
+    <!-- =========================
+         CARD
+    ========================= -->
+
+    <section class="profile-section"
+             style="margin-bottom:42px;">
+
+        <h2>
+            My Card
+        </h2>
+    <div class="cards-grid">
+     <div class="card-item">
+
+        <div class="bank-card">
+
+            <div class="card-bank-name">
+                🏦 ABC Bank
+            </div>
+
+            <div class="card-type">
+                VISA Debit Card
+            </div>
+
+
+            <div class="card-chip">
+            </div>
+
+
+            <div class="card-number">
+                •••• &nbsp; •••• &nbsp; •••• &nbsp; {{ account.account_number[-4:] }}
+            </div>
+
+
+            <div class="card-bottom">
+
+                <div>
+
+                    <span>
+                        CARD HOLDER
+                    </span>
+
+                    <strong>
+                        {{ account.name | upper }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        VALID THRU
+                    </span>
+
+                    <strong>
+                        •• / ••
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        STATUS
+                    </span>
+
+                    <strong style="color:#8ee45d;">
+                        DEACTIVE
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+      </div>
+    </div>
+        <a href="#"
+           class="action-link">
+
+            Change Card Details
+
+        </a>
+
+    </section>
+
+
+    <!-- =========================
+         NOMINEE
+    ========================= -->
+
+    <section class="profile-section"
+             style="margin-bottom:42px;">
+
+        <h2>
+            Nominee
+        </h2>
+    
+        <div class="detail-card">
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Nominee Name
+                </div>
+
+                <div class="info-value">
+                    {{ account.nominee_name }}
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Relationship
+                </div>
+
+                <div class="info-value">
+                    {{account.nominee_relationship }}
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Nominee Status
+                </div>
+
+                <div class="info-value"
+                     style="color:#8ee45d;">
+
+                    Verified
+
+                </div>
+
+            </div>
+
+
+            <a href="#"
+               class="action-link">
+
+                Change Nominee
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SECURITY
+    ========================= -->
+
+    <section class="profile-section security-section">
+
+        <h2>
+            Security & Login
+        </h2>
+
+
+        <!-- PASSWORD -->
+
+        <div class="security-item">
+
+            <div class="security-icon">
+                🔐
+            </div>
+
+            <div class="security-info">
+
+                <strong>
+                    Login Password (coming soon)
+                </strong>
+
+                <span>
+                    Protects access to your banking account
+                </span>
+
+            </div>
+
+            <a href="#"
+               class="security-action">
+              data-open-modal="passwordChangeModal"
+
+                Change
+
+            </a>
+
+        </div>
+
+
+        <!-- MPIN -->
+
+        <div class="security-item">
+
+            <div class="security-icon">
+                🔢
+            </div>
+
+            <div class="security-info">
+
+                <strong>
+                    MPIN
+                </strong>
+
+                <span>
+                    Used for mobile banking authentication
+                </span>
+
+            </div>
+
+            <a href="#"
+               class="security-action">
+
+                Change
+
+            </a>
+
+        </div>
+
+
+        <!-- TPIN -->
+
+        <div class="security-item">
+
+            <div class="security-icon">
+                🔒
+            </div>
+
+            <div class="security-info">
+
+                <strong>
+                    TPIN
+                </strong>
+
+                <span>
+                    Used to authorize banking transactions
+                </span>
+
+            </div>
+
+            <a href="#"
+               class="security-action">
+
+                Change
+
+            </a>
+
+        </div>
+
+
+        <!-- MOBILE -->
+
+        <div class="security-item">
+
+            <div class="security-icon">
+                📱
+            </div>
+
+            <div class="security-info">
+
+                <strong>
+                    Mobile Verification  (coming soon)
+                </strong>
+
+                <span>
+                    Your registered mobile number is verified
+                </span>
+
+            </div>
+
+            <span class="active-status">
+                None
+            </span>
+
+        </div>
+
+
+        <!-- 2FA -->
+
+        <div class="security-item">
+
+            <div class="security-icon">
+                🛡️
+            </div>
+
+            <div class="security-info">
+
+                <strong>
+                    Two-Factor Authentication  (coming soon)
+                </strong>
+
+                <span>
+                    Additional protection for your account
+                </span>
+
+            </div>
+
+            <a href="#"
+               class="security-action">
+
+                None
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SECURITY NOTE
+    ========================= -->
+
+    <div class="profile-note">
+
+        <strong>
+            🛡️ Security Reminder:
+        </strong>
+
+        ABC Bank will never ask you to share your OTP,
+        MPIN, TPIN, password or complete card details.
+        Never share your banking credentials with anyone.
+
+    </div>
+
+
+</div>
+
+{% include "app/password_change.html" %}
+
+{% endblock %}
+{% block page_js %}
+<script src="{{ url_for('static', filename='js/components/show_field.js') }}"></script>
+<script src="{{ url_for('static', filename='js/components/verify_email_button.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,268 @@
+:root {
+  --bg:         #ECF0F5;
+  --shadow-d:   rgba(163,177,198,0.55);
+  --shadow-l:   rgba(255,255,255,0.95);
+  --ink:        #29304A;
+  --ink-soft:   #6B7688;
+  --ink-faint:  #9AA3B2;
+  --accent:     #3D6BFA;
+  --accent-2:   #6C63FF;
+  --danger:     #E5484D;
+  --success:    #16B37A;
+  --line:       rgba(44,51,69,0.10);
+}
+
+/* lets the conic-gradient angle animate smoothly instead of jumping */
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* =========================
+   LOGIN MODAL
+========================= */
+
+.login-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.login-modal.active {
+    display: flex;
+}
+
+/* OVERLAY */
+
+.login-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(23, 28, 46, 0.45);
+    backdrop-filter: blur(8px);
+    animation: loginOverlayIn 0.25s ease;
+}
+
+/* =========================
+   SINGLE PANEL CONTAINER — now matches the landing-page
+   neumorphic surface instead of the solid blue gradient.
+========================= */
+
+.login-modal-box {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    max-height: 92vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 44px 34px 32px;
+    border-radius: 30px;
+
+    background: var(--bg);
+    color: var(--ink);
+
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 0 30px 70px rgba(23, 28, 46, 0.32);
+    animation: loginPopupIn 0.35s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Decorative ambient glows — kept close to the edge (not deep
+   negative offsets) so overflow-y:auto on the box above doesn't
+   clip them away; this was clipping the old blue-panel orbs. */
+.login-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(22px);
+    pointer-events: none;
+}
+.login-orb.o1 { width: 190px; height: 190px; top: -30px; right: -30px; background: radial-gradient(circle, rgba(61,107,250,0.14), transparent 70%); }
+.login-orb.o2 { width: 160px; height: 160px; bottom: -30px; left: -30px; background: radial-gradient(circle, rgba(108,99,255,0.12), transparent 70%); }
+
+/* CLOSE BUTTON — neumorphic raised circle, matches the rest of the site */
+
+.login-popup-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 20;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: 5px 5px 10px var(--shadow-d), -5px -5px 10px var(--shadow-l);
+    color: var(--ink-soft);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+.login-popup-close:hover { color: var(--accent); transform: rotate(90deg); }
+.login-popup-close:active {
+    box-shadow: inset 4px 4px 8px var(--shadow-d), inset -4px -4px 8px var(--shadow-l);
+    transform: rotate(90deg) scale(0.94);
+}
+
+/* BRAND */
+
+.login-brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.login-brand .brand-badge {
+    width: 40px; height: 40px; flex: none; border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; background: var(--bg);
+    box-shadow: inset 3px 3px 6px var(--shadow-d), inset -3px -3px 6px var(--shadow-l);
+}
+.login-brand h1 { font-size: 18px; font-weight: 800; margin: 0; color: var(--ink); }
+.login-brand span { display: block; margin-top: 2px; color: var(--ink-faint); font-size: 11.5px; }
+
+/* TITLE */
+
+.login-title { position: relative; z-index: 1; margin-bottom: 26px; }
+.login-title h2 { font-size: 26px; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
+.login-title p { margin: 0; color: var(--ink-soft); font-size: 13.5px; line-height: 1.5; }
+
+form { position: relative; z-index: 1; }
+
+/* FIELDS */
+
+.login-form-group { margin-bottom: 18px; }
+.login-form-group label {
+    display: block; margin-bottom: 8px; font-size: 12.5px; font-weight: 600;
+    color: var(--ink-soft); letter-spacing: 0.02em;
+}
+
+/* running-light border: invisible at rest, fades in + rotates only
+   while the field is focused ("filling the box") — a pseudo-element
+   ring instead of always-on, so nothing looks like a stray highlight
+   when the form first opens. */
+.input-wrap { position: relative; border-radius: 15px; }
+.input-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(
+        from var(--angle, 0deg),
+        transparent 0deg,
+        transparent 250deg,
+        var(--accent) 300deg,
+        var(--accent-2) 335deg,
+        transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity: 0;
+    transition: opacity .3s ease;
+    pointer-events: none;
+}
+.input-wrap:focus-within::before {
+    opacity: 1;
+    animation: spinAngle 2.1s linear infinite;
+}
+.input-wrap input {
+    position: relative;
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14.5px;
+    font-family: inherit;
+    outline: none;
+    box-shadow: inset 4px 4px 8px var(--shadow-d), inset -4px -4px 8px var(--shadow-l);
+    transition: box-shadow .25s ease;
+}
+.input-wrap input::placeholder { color: var(--ink-faint); }
+
+@keyframes spinAngle { to { --angle: 360deg; } }
+
+.login-input-hint { margin-top: 7px; color: var(--ink-faint); font-size: 11px; }
+
+/* field validation errors (rendered as <span class="hint">) */
+.login-form-group .hint { display: block; margin-top: 6px; color: var(--danger); font-size: 12px; }
+
+/* OPTIONS */
+
+.login-options { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; margin: 2px 0 22px; }
+.login-remember { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: 12.5px; }
+.login-remember input { width: auto; accent-color: var(--accent); }
+.login-forgot { color: var(--accent); text-decoration: none; font-size: 12.5px; font-weight: 600; }
+.login-forgot:hover { text-decoration: underline; }
+
+/* SUBMIT */
+
+.login-submit {
+    position: relative; z-index: 1;
+    width: 100%; padding: 15px; border: none; border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    font-size: 15px; font-family: inherit; font-weight: 700; cursor: pointer;
+    box-shadow: 0 10px 24px rgba(61, 107, 250, 0.32);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.login-submit:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(61, 107, 250, 0.4); }
+.login-submit:active { transform: translateY(0) scale(0.98); }
+
+/* TRUST ROW — small raised chips, same language as the landing-page ticker */
+
+.login-trust-row { position: relative; z-index: 1; display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
+.login-trust-row span {
+    font-size: 11px; padding: 7px 12px; border-radius: 999px;
+    background: var(--bg); color: var(--ink-soft);
+    box-shadow: 4px 4px 9px var(--shadow-d), -4px -4px 9px var(--shadow-l);
+}
+
+/* DIVIDER */
+
+.login-divider { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; color: var(--ink-faint); font-size: 11px; margin: 22px 0; }
+.login-divider::before, .login-divider::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+
+/* REGISTER */
+
+.login-register { position: relative; z-index: 1; text-align: center; color: var(--ink-soft); font-size: 13px; }
+.login-register a { color: var(--accent); text-decoration: none; font-weight: 700; margin-left: 4px; }
+.login-register a:hover { text-decoration: underline; }
+
+/* SECURITY */
+
+.login-security {
+    position: relative; z-index: 1; margin-top: 20px; padding: 13px 15px; border-radius: 13px;
+    background: var(--bg);
+    box-shadow: inset 4px 4px 8px var(--shadow-d), inset -4px -4px 8px var(--shadow-l);
+    color: var(--ink-soft); font-size: 11px; line-height: 1.55; text-align: center;
+}
+.login-security strong { color: var(--success); }
+
+.login-copyright { position: relative; z-index: 1; text-align: center; margin-top: 18px; color: var(--ink-faint); font-size: 11px; }
+
+/* ANIMATIONS */
+
+@keyframes loginPopupIn { from { opacity: 0; transform: scale(0.94) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes loginOverlayIn { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .login-modal-box, .login-overlay { animation: none; }
+    .input-wrap:focus-within::before { animation: none; opacity: 1; }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .login-modal-box { padding: 36px 24px 26px; border-radius: 24px; }
+    .login-title h2 { font-size: 23px; }
+    .login-trust-row span { font-size: 10.5px; }
+}

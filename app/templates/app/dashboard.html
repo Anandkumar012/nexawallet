@@ -1,0 +1,786 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — ABC Bank{% endblock %}
+
+{% block page_css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard">
+
+
+    <!-- =========================
+         DASHBOARD HEADER
+    ========================== -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+                Welcome back,
+                {{ account.customer.name|upper }} 👋
+            </h1>
+
+            <p>
+                Welcome back to ABC Bank. Here's a quick overview of your
+                account, finances and recent activity.
+            </p>
+
+        </div>
+
+
+        <div class="last-login">
+
+            Last login:
+            24 Aug 2026
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         BALANCE AREA
+    ========================== -->
+
+    <div class="balance-area">
+
+        <div>
+
+            <div class="balance-label">
+                TOTAL AVAILABLE BALANCE
+            </div>
+
+
+            <div class="balance">
+
+                ₹{{ "%.2f"|format(account.balance or 0) }}
+
+            </div>
+
+
+            <div class="balance-info">
+
+                Savings Account ·
+                {{ account.account_number }} ·
+                Available balance
+
+            </div>
+
+        </div>
+
+
+        <div class="balance-actions">
+
+            <a href="#">
+                View Statement
+            </a>
+
+
+            <a
+                href="#"
+                data-open-modal="depositModal"
+            >
+                Deposit Money
+            </a>
+
+
+            <a
+                href="#"
+                class="main-action"
+                id="transferBtn"
+                data-open-modal="transferModal"
+            >
+                Send Money
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         ACCOUNTS
+    ========================== -->
+
+    <section class="accounts">
+
+        <div class="section-heading">
+
+            <h2>
+                Your Accounts
+            </h2>
+
+            <a href="#">
+                View all
+            </a>
+
+        </div>
+
+
+        <!-- SAVINGS ACCOUNT -->
+
+        <div class="account-row">
+
+            <div class="account-left">
+
+                <div class="account-icon">
+                    🏦
+                </div>
+
+
+                <div>
+
+                    <div class="account-name">
+                        Savings
+                    </div>
+
+
+                    <div class="account-number">
+
+                        Account ending in
+                        {{ account.account_number[-4:] }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="account-right">
+
+                <strong>
+                    ₹{{ "%.2f"|format(account.balance or 0) }}
+                </strong>
+
+                <span>
+                    Available balance
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- DEBIT CARD -->
+
+        <div class="account-row">
+
+            <div class="account-left">
+
+                <div class="account-icon">
+                    ▣
+                </div>
+
+
+                <div>
+
+                    <div class="account-name">
+                        ABC Debit Card
+                    </div>
+
+
+                    <div class="account-number">
+                        Card ending in ****
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="account-right">
+
+                <strong class="status-active">
+                    ● Not Active
+                </strong>
+
+                <span>
+                    Debit Card
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         RECENT + MONEY FLOW
+    ========================== -->
+
+    <div class="dashboard-columns">
+
+
+        <!-- =========================
+             RECENT ACTIVITY
+        ========================== -->
+
+        <section>
+
+            <div class="section-heading">
+
+                <h2>
+                    Recent Activity
+                </h2>
+
+                <a href="#">
+                    View all
+                </a>
+
+            </div>
+
+
+            {% if recent_txn %}
+
+                {% for transaction in recent_txn %}
+
+                <div class="transaction">
+
+                    <div class="transaction-left">
+
+                        <div class="transaction-icon">
+
+                            {% if transaction.transaction_type == "deposit" %}
+
+                                ↓
+
+                            {% elif transaction.transaction_type == "withdraw" %}
+
+                                ↑
+
+                            {% else %}
+
+                                ↗
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="transaction-name">
+
+                                {% if transaction.transaction_type == "deposit" %}
+                                    Initial Deposit
+                                {% else %}
+                                    {{ transaction.transaction_type|capitalize }}
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="transaction-date">
+
+                                {{ transaction.created_at.strftime(
+                                    "%d %b %Y, %I:%M %p"
+                                ) }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="
+                            transaction-amount
+                            {% if transaction.receiver_account_number == account.account_number %}
+                                credit
+                            {% else %}
+                                debit
+                            {% endif %}
+                        "
+                    >
+
+                        {% if transaction.receiver_account_number == account.account_number %}
+                            +
+                        {% else %}
+                            -
+                        {% endif %}
+
+                        ₹{{ "%.2f"|format(transaction.amount) }}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+
+            {% else %}
+
+                <div class="transaction">
+
+                    <div class="transaction-left">
+
+                        <div class="transaction-icon">
+                            ⇄
+                        </div>
+
+
+                        <div>
+
+                            <div class="transaction-name">
+                                No recent activity
+                            </div>
+
+                            <div class="transaction-date">
+                                Your transactions will appear here.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+
+        <!-- =========================
+             MONEY FLOW
+        ========================== -->
+
+        <section class="money-flow">
+
+            <div class="section-heading">
+
+                <h2>
+                    Money Flow
+                </h2>
+
+                <span>
+                    August 2026
+                </span>
+
+            </div>
+
+
+            <p class="money-description">
+
+                Your monthly income and expenses give you a quick
+                overview of your financial position.
+
+            </p>
+
+
+            <div class="flow-row">
+
+                <span>
+                    Total income
+                </span>
+
+                <span>
+                    ₹45,000
+                </span>
+
+            </div>
+
+
+            <div class="flow-row">
+
+                <span>
+                    Total expenses
+                </span>
+
+                <span>
+                    -₹18,750
+                </span>
+
+            </div>
+
+
+            <div class="flow-row remaining">
+
+                <span>
+                    Remaining
+                </span>
+
+                <span>
+                    ₹26,250
+                </span>
+
+            </div>
+
+
+            <div class="flow-row">
+
+                <span>
+                    Transactions
+                </span>
+
+                <span>
+                    {{ recent_txn|length if recent_txn else 0 }}
+                </span>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- =========================
+         QUICK BANKING
+    ========================== -->
+
+    <section class="quick-banking">
+
+        <div class="section-heading">
+
+            <h2>
+                Quick Banking
+            </h2>
+
+        </div>
+
+
+        <div class="quick-actions">
+
+
+            <!-- SEND MONEY -->
+
+            <a
+                href="#"
+                class="quick-action"
+                data-open-modal="transferModal"
+            >
+
+                <div class="quick-action-icon">
+                    ➤
+                </div>
+
+                <strong>
+                    Send Money
+                </strong>
+
+                <span>
+                    Transfer money securely
+                </span>
+
+            </a>
+
+
+
+            <!-- DEPOSIT -->
+
+            <a
+                href="#"
+                class="quick-action"
+                data-open-modal="depositModal"
+            >
+
+                <div class="quick-action-icon">
+                    ↓
+                </div>
+
+                <strong>
+                    Deposit
+                </strong>
+
+                <span>
+                    Add money to account
+                </span>
+
+            </a>
+
+
+
+            <!-- WITHDRAW -->
+
+            <a
+                href="#"
+                class="quick-action"
+                data-open-modal="withdrawModal"
+            >
+
+                <div class="quick-action-icon">
+                    ↑
+                </div>
+
+                <strong>
+                    Withdraw
+                </strong>
+
+                <span>
+                    Withdraw funds
+                </span>
+
+            </a>
+
+
+
+            <!-- PAY BILLS -->
+
+            <a
+                href="#"
+                class="quick-action"
+            >
+
+                <div class="quick-action-icon">
+                    ₹
+                </div>
+
+                <strong>
+                    Pay Bills
+                </strong>
+
+                <span>
+                    Pay your bills
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         BOTTOM GRID
+    ========================== -->
+
+    <div class="bottom-grid">
+
+
+        <!-- =========================
+             UPCOMING PAYMENTS
+        ========================== -->
+
+        <section>
+
+            <div class="section-heading">
+
+                <h2>
+                    Upcoming Payments
+                </h2>
+
+                <a href="#">
+                    Manage
+                </a>
+
+            </div>
+
+
+            <div class="scheduled-item">
+
+                <div>
+
+                    <div class="scheduled-name">
+                        Electricity Bill
+                    </div>
+
+                    <div class="scheduled-date">
+                        Due 18 August 2026
+                    </div>
+
+                </div>
+
+                <div class="scheduled-amount">
+                    ₹1,240
+                </div>
+
+            </div>
+
+
+            <div class="scheduled-item">
+
+                <div>
+
+                    <div class="scheduled-name">
+                        Internet Bill
+                    </div>
+
+                    <div class="scheduled-date">
+                        Due 22 August 2026
+                    </div>
+
+                </div>
+
+                <div class="scheduled-amount">
+                    ₹799
+                </div>
+
+            </div>
+
+
+            <div class="scheduled-item">
+
+                <div>
+
+                    <div class="scheduled-name">
+                        Mobile Postpaid
+                    </div>
+
+                    <div class="scheduled-date">
+                        Due 25 August 2026
+                    </div>
+
+                </div>
+
+                <div class="scheduled-amount">
+                    ₹549
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             SAVINGS GOAL
+        ========================== -->
+
+        <section>
+
+            <div class="section-heading">
+
+                <h2>
+                    Savings Goal
+                </h2>
+
+                <a href="#">
+                    Details
+                </a>
+
+            </div>
+
+
+            <p class="saving-description">
+
+                Emergency fund helps you prepare for unexpected
+                expenses while keeping your savings on track.
+
+            </p>
+
+
+            <div class="saving-values">
+
+                <span>
+                    ₹35,000 saved
+                </span>
+
+                <span>
+                    Goal ₹50,000
+                </span>
+
+            </div>
+
+
+            <div class="saving-bar">
+
+                <div></div>
+
+            </div>
+
+
+            <div class="saving-status">
+
+                70% complete · ₹15,000 remaining
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+
+    <!-- =========================
+         IMPORTANT NOTIFICATIONS
+    ========================== -->
+
+    <section class="notifications">
+
+        <div class="section-heading">
+
+            <h2>
+                Important Notifications
+            </h2>
+
+            <a href="#">
+                View all
+            </a>
+
+        </div>
+
+
+        <div class="notification">
+
+            🛡️
+
+            <strong>
+                Security reminder:
+            </strong>
+
+            ABC Bank will never ask for your OTP,
+            MPIN or transaction PIN.
+
+        </div>
+
+
+        <div class="notification">
+
+            ✓
+
+            <strong>
+                Account status:
+            </strong>
+
+            Your savings account is active and there are
+            no pending verification requests.
+
+        </div>
+
+
+        <div class="notification">
+
+            ▣
+
+            <strong>
+                Statement available:
+            </strong>
+
+            Your latest monthly account statement is
+            ready to view.
+
+        </div>
+
+    </section>
+
+
+</div>
+{% include "components/processing.html" %}
+{% include "app/deposit.html" %}
+{% include "app/withdraw.html" %}
+{% include "app/transfer.html" %}
+
+
+{% endblock %}
+{% block page_js %}
+
+
+{% endblock %}

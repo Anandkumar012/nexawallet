@@ -1,0 +1,780 @@
+/* =========================
+   PROCESSING OVERLAY
+   ========================= */
+
+.processing-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.52);
+
+    z-index: 10000;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.processing-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* =========================
+   PROCESSING BOX
+   ========================= */
+
+.processing-box {
+    position: relative;
+
+    width: min(390px, 100%);
+    max-height: calc(100vh - 40px);
+
+    padding: 38px 28px 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    border: 1px solid rgba(245, 185, 0, 0.28);
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(30, 30, 30, 0.98),
+            rgba(15, 15, 15, 0.98)
+        );
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.68),
+        0 0 35px rgba(245, 185, 0, 0.08);
+
+    overflow: hidden;
+
+    animation: processing-pop-in 0.3s ease-out;
+}
+
+
+/* Top gold line */
+
+.processing-box::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 15%;
+
+    width: 70%;
+    height: 2px;
+
+    background: #f5b900;
+
+    box-shadow:
+        0 0 12px rgba(245, 185, 0, 0.65),
+        0 0 25px rgba(245, 185, 0, 0.25);
+}
+
+
+/* =========================
+   PROCESSING SYMBOL
+   ========================= */
+
+.processing-symbol {
+    position: relative;
+
+    width: 92px;
+    height: 92px;
+
+    margin-bottom: 24px;
+}
+
+
+/* Main symbol */
+
+.symbol-core {
+    position: absolute;
+
+    top: 32px;
+    left: 35px;
+
+    font-size: 28px;
+    line-height: 1;
+
+    color: #f5b900;
+
+    text-shadow:
+        0 0 8px rgba(245, 185, 0, 0.65),
+        0 0 20px rgba(245, 185, 0, 0.25);
+
+    animation: core-pulse 1.8s ease-in-out infinite;
+}
+
+
+/* Lower symbol */
+
+.symbol-core-small {
+    position: absolute;
+
+    top: 57px;
+    left: 39px;
+
+    font-size: 18px;
+    line-height: 1;
+
+    color: #f5b900;
+
+    opacity: 0.75;
+
+    animation: lower-pulse 1.8s ease-in-out infinite;
+}
+
+
+/* Stars */
+
+.symbol-star {
+    position: absolute;
+
+    color: #f5b900;
+
+    line-height: 1;
+
+    text-shadow:
+        0 0 8px rgba(245, 185, 0, 0.7),
+        0 0 18px rgba(245, 185, 0, 0.3);
+}
+
+
+.star-top {
+    top: 3px;
+    left: 42px;
+
+    font-size: 17px;
+
+    animation:
+        star-glow 1.8s ease-in-out infinite;
+}
+
+
+.star-left {
+    top: 31px;
+    left: 7px;
+
+    font-size: 14px;
+
+    animation:
+        star-glow 1.8s ease-in-out 0.3s infinite;
+}
+
+
+.star-right {
+    top: 31px;
+    right: 6px;
+
+    font-size: 14px;
+
+    animation:
+        star-glow 1.8s ease-in-out 0.6s infinite;
+}
+
+
+/* =========================
+   PROCESSING TITLE
+   ========================= */
+
+.processing-title {
+    margin-bottom: 28px;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    color: #ffffff;
+
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================
+   PROCESSING LINE
+   ========================= */
+
+.processing-line {
+    position: relative;
+
+    width: 100%;
+    max-width: 270px;
+
+    height: 2px;
+
+    margin-bottom: 18px;
+
+    background: rgba(245, 185, 0, 0.16);
+
+    overflow: hidden;
+}
+
+.processing-line span {
+    position: absolute;
+
+    top: 0;
+    left: -35%;
+
+    width: 35%;
+    height: 100%;
+
+    background: #f5b900;
+
+    box-shadow:
+        0 0 8px rgba(245, 185, 0, 0.9),
+        0 0 18px rgba(245, 185, 0, 0.55);
+
+    animation:
+        processing-light 1.5s linear infinite;
+}
+
+
+/* =========================
+   PROCESSING SUBTITLE
+   ========================= */
+
+.processing-subtitle {
+    font-size: 13px;
+    font-weight: 500;
+
+    color: rgba(255, 255, 255, 0.55);
+
+    letter-spacing: 0.3px;
+}
+
+
+/* =========================
+   PROCESSING RESULT
+   ========================= */
+
+.processing-result {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 24px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.processing-result.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* =========================
+   RESULT ICON
+   ========================= */
+
+.processing-result-icon {
+    position: relative;
+
+    width: 68px;
+    height: 68px;
+
+    margin-bottom: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(245, 185, 0, 0.35);
+    border-radius: 50%;
+
+    background: rgba(245, 185, 0, 0.06);
+
+    font-size: 30px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    opacity: 0;
+    transform: scale(0.65);
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Outer ring */
+
+.processing-result-icon::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -7px;
+
+    border: 1px solid rgba(245, 185, 0, 0.18);
+    border-radius: 50%;
+
+    transform: scale(0.8);
+    opacity: 0;
+}
+
+
+/* Inner glow */
+
+.processing-result-icon::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 9px;
+
+    border-radius: 50%;
+
+    background: rgba(245, 185, 0, 0.04);
+
+    opacity: 0;
+}
+
+
+/* =========================
+   RESULT ICON ANIMATION
+   ========================= */
+
+.processing-result.show .processing-result-icon {
+    animation:
+        result-icon-in 0.45s ease-out forwards,
+        result-icon-ring 1.4s ease-out 0.25s forwards;
+}
+
+.processing-result.show .processing-result-icon::before {
+    animation:
+        result-ring-expand 0.7s ease-out 0.2s forwards;
+}
+
+.processing-result.show .processing-result-icon::after {
+    animation:
+        result-inner-glow 0.45s ease-out 0.3s forwards;
+}
+
+
+/* =========================
+   SUCCESS RESULT
+   ========================= */
+
+.processing-result.success .processing-result-icon {
+    color: #f5b900;
+
+    border-color: rgba(245, 185, 0, 0.65);
+
+    background: rgba(245, 185, 0, 0.08);
+
+    text-shadow:
+        0 0 8px rgba(245, 185, 0, 0.65),
+        0 0 18px rgba(245, 185, 0, 0.3);
+
+    box-shadow:
+        0 0 18px rgba(245, 185, 0, 0.12),
+        inset 0 0 15px rgba(245, 185, 0, 0.04);
+}
+
+
+/* =========================
+   ERROR RESULT
+   ========================= */
+
+.processing-result.error .processing-result-icon {
+    color: #ffffff;
+
+    border-color: rgba(255, 255, 255, 0.32);
+
+    background: rgba(255, 255, 255, 0.04);
+
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.45);
+
+    box-shadow:
+        0 0 18px rgba(255, 255, 255, 0.08),
+        inset 0 0 15px rgba(255, 255, 255, 0.025);
+}
+
+.processing-result.error .processing-result-icon::before {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+
+/* =========================
+   WARNING RESULT
+   ========================= */
+
+.processing-result.warning .processing-result-icon {
+    color: #f5b900;
+
+    border-color: rgba(245, 185, 0, 0.48);
+
+    background: rgba(245, 185, 0, 0.055);
+
+    text-shadow:
+        0 0 8px rgba(245, 185, 0, 0.55);
+
+    box-shadow:
+        0 0 16px rgba(245, 185, 0, 0.1),
+        inset 0 0 15px rgba(245, 185, 0, 0.035);
+}
+
+
+/* =========================
+   RESULT CATEGORY
+   ========================= */
+
+.processing-result-category {
+    margin-bottom: 12px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+    color: #ffffff;
+
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+
+/* =========================
+   RESULT MESSAGE
+   ========================= */
+
+.processing-result-message {
+    width: 100%;
+    max-height: 180px;
+
+    margin-bottom: 22px;
+    padding: 0 4px;
+
+    overflow-y: auto;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+
+    /* Allows \n from backend messages */
+    white-space: pre-line;
+
+    font-size: 14px;
+    line-height: 1.65;
+
+    color: rgba(255, 255, 255, 0.72);
+
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+
+/* =========================
+   CONTINUE BUTTON
+   ========================= */
+
+.processing-continue {
+    padding: 10px 26px;
+
+    border: 1px solid rgba(245, 185, 0, 0.55);
+    border-radius: 8px;
+
+    background: rgba(245, 185, 0, 0.08);
+
+    color: #f5b900;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    opacity: 0;
+    transform: translateY(8px);
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.processing-continue:hover {
+    background: rgba(245, 185, 0, 0.15);
+
+    box-shadow:
+        0 0 15px rgba(245, 185, 0, 0.18);
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================
+   RESULT TEXT ANIMATION
+   ========================= */
+
+.processing-result.show .processing-result-category {
+    animation:
+        result-slide-in 0.35s ease-out 0.12s forwards;
+}
+
+.processing-result.show .processing-result-message {
+    animation:
+        result-slide-in 0.35s ease-out 0.24s forwards;
+}
+
+.processing-result.show .processing-continue {
+    animation:
+        result-slide-in 0.35s ease-out 0.36s forwards;
+}
+
+
+/* =========================
+   BODY LOCK
+   ========================= */
+
+body.processing-active {
+    overflow: hidden;
+}
+
+
+/* =========================
+   PROCESSING ANIMATIONS
+   ========================= */
+
+@keyframes processing-pop-in {
+
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+@keyframes core-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+
+
+@keyframes lower-pulse {
+
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: translateY(2px);
+    }
+}
+
+
+@keyframes star-glow {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+
+@keyframes processing-light {
+
+    from {
+        left: -35%;
+    }
+
+    to {
+        left: 100%;
+    }
+}
+
+
+/* =========================
+   RESULT ANIMATIONS
+   ========================= */
+
+@keyframes result-icon-in {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.65);
+    }
+
+    65% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+@keyframes result-icon-ring {
+
+    0% {
+        box-shadow:
+            0 0 0 rgba(245, 185, 0, 0);
+    }
+
+    50% {
+        box-shadow:
+            0 0 25px rgba(245, 185, 0, 0.18);
+    }
+
+    100% {
+        box-shadow:
+            0 0 16px rgba(245, 185, 0, 0.08);
+    }
+}
+
+
+@keyframes result-ring-expand {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.15);
+    }
+}
+
+
+@keyframes result-inner-glow {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+@keyframes result-slide-in {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .processing-box {
+        width: 100%;
+        max-width: 360px;
+
+        padding: 32px 22px 27px;
+
+        border-radius: 18px;
+    }
+
+
+    .processing-symbol {
+        width: 82px;
+        height: 82px;
+
+        margin-bottom: 21px;
+    }
+
+
+    .processing-title {
+        font-size: 17px;
+
+        margin-bottom: 25px;
+    }
+
+
+    .processing-line {
+        max-width: 245px;
+    }
+
+
+    .processing-subtitle {
+        font-size: 12px;
+    }
+
+
+    .processing-result-icon {
+        width: 62px;
+        height: 62px;
+
+        font-size: 27px;
+
+        margin-bottom: 16px;
+    }
+
+
+    .processing-result-message {
+        max-height: 150px;
+
+        font-size: 13px;
+    }
+}
