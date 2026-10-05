@@ -1,7 +1,7 @@
 import json
 import logging
 import os
-
+import ssl
 import redis
 from redis.exceptions import RedisError
 
@@ -18,11 +18,11 @@ REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
 REDIS_PASSWORD = os.getenv("REDIS_PASSWORD")
 
 REDIS_CONNECT_TIMEOUT = float(
-    os.getenv("REDIS_CONNECT_TIMEOUT", "2")
+    os.getenv("REDIS_CONNECT_TIMEOUT", "5")
 )
 
 REDIS_SOCKET_TIMEOUT = float(
-    os.getenv("REDIS_SOCKET_TIMEOUT", "2")
+    os.getenv("REDIS_SOCKET_TIMEOUT", "5")
 )
 
 REDIS_SSL = False if REDIS_HOST in ("127.0.0.1" , "localhost") else bool(REDIS_PASSWORD)
@@ -31,20 +31,26 @@ REDIS_SSL = False if REDIS_HOST in ("127.0.0.1" , "localhost") else bool(REDIS_P
 # ---------------------------------------------------------
 # Redis Client
 # ---------------------------------------------------------
+try:
+    redis_client = redis.Redis(
+        host=REDIS_HOST,
+        port=REDIS_PORT,
+        password=REDIS_PASSWORD,
+        decode_responses=True,
+        ssl=REDIS_SSL,
+        ssl_cert_reqs=ssl.CERT_NONE if REDIS_SSL else ssl.CERT_REQUIRED,
+        socket_connect_timeout=REDIS_CONNECT_TIMEOUT,
+        socket_timeout=REDIS_SOCKET_TIMEOUT,
+        health_check_interval=30,
+    )
+    # Connection verify karne ke liye quick ping test
+    redis_client.ping()
+    logger.info("Successfully connected to Redis.")
 
-redis_client = redis.Redis(
-    host=REDIS_HOST,
-    port=REDIS_PORT,
-    password=REDIS_PASSWORD,
-    decode_responses=True,
-    ssl=REDIS_SSL,
-    ssl_cert_reqs=None if REDIS_SSL else "required",
+except (RedisError, Exception) as e:
+    logger.error(f"Redis initialization failed: {e}")
+    redis_client = None
 
-    socket_connect_timeout=REDIS_CONNECT_TIMEOUT,
-    socket_timeout=REDIS_SOCKET_TIMEOUT,
-
-    health_check_interval=30,
-)
 
 
 # ---------------------------------------------------------
