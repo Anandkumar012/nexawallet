@@ -25,6 +25,8 @@ REDIS_SOCKET_TIMEOUT = float(
     os.getenv("REDIS_SOCKET_TIMEOUT", "2")
 )
 
+REDIS_SSL = False if REDIS_HOST in ("127.0.0.1" , "localhost") else bool(REDIS_PASSWORD)
+
 
 # ---------------------------------------------------------
 # Redis Client
@@ -35,6 +37,8 @@ redis_client = redis.Redis(
     port=REDIS_PORT,
     password=REDIS_PASSWORD,
     decode_responses=True,
+    ssl=REDIS_SSL,
+    ssl_cert_reqs=None if REDIS_SSL else "required",
 
     socket_connect_timeout=REDIS_CONNECT_TIMEOUT,
     socket_timeout=REDIS_SOCKET_TIMEOUT,

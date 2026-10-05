@@ -1,23 +1,34 @@
-import smtplib
 import os
-from email.message import EmailMessage
+from mailjet_rest import Client
 
-def send_email(to_email, subject, body):
-    server = smtplib.SMTP("smtp.gmail.com", 587)
-    server.starttls()
 
-    from_email = os.getenv("app_email")
-    password = os.getenv("app_email_password")
+mailjet = Client(
+    auth=(
+        os.getenv("MJ_API_KEY"),
+        os.getenv("MJ_SECRET_KEY")
+    ),
+    version="v3.1"
+)
 
-    server.login(from_email, password)
 
-    msg = EmailMessage()
-    msg["Subject"] = subject
-    msg["From"] = from_email
-    msg["To"] = to_email
-    msg.set_content(body)
 
-    server.send_message(msg)
-    server.quit()
+def send_email(to_email, subject, html):
+    data = {
+        "Messages": [
+            {
+                "From": {
+                    "Email": os.getenv("MJ_EMAIL"),
+                    "Name": "ABC Bank"
+                },
+                "To": [
+                    {
+                        "Email": to_email
+                    }
+                ],
+                "Subject": subject,
+                "HTMLPart": html
+            }
+        ]
+    }
 
-    return True
+    return mailjet.send.create(data=data)

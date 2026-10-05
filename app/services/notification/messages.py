@@ -160,36 +160,59 @@ Regards,
 
 OTP = {
     "email": {
-
         "account_creation": {
             "subject": "🔐 ABC Bank — Email Verification OTP",
 
-            "body": """Dear Customer,
+            "body": """
+<div style="font-family: Arial, sans-serif; line-height: 1.6;">
 
-🔐 Account Creation — Email Verification
+    <p>Dear Customer,</p>
 
-We received a request to create an ABC Bank account using this email address.
+    <h2>🔐 Account Creation — Email Verification</h2>
 
-Your One-Time Password (OTP) is:
+    <p>
+        We received a request to create an ABC Bank account
+        using this email address.
+    </p>
 
-━━━━━━━━━━━━━━━━━━━━
+    <p>Your One-Time Password (OTP) is:</p>
+
+    <div style="
+        margin: 20px 0;
+        padding: 15px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 6px;
+        border: 1px solid #ddd;
+    ">
         {otp}
-━━━━━━━━━━━━━━━━━━━━
+    </div>
 
-⏱️ This OTP is valid for 5 minute.
+    <p>⏱️ This OTP is valid for <strong>5 minutes</strong>.</p>
 
-⚠️ Security Notice
+    <h3>⚠️ Security Notice</h3>
 
-• 🔒 Never share this OTP with anyone.
-• 🚫 ABC Bank will never ask you to disclose your OTP.
-• 🛡️ If you did not request this account creation, please ignore this email.
+    <ul>
+        <li>🔒 Never share this OTP with anyone.</li>
+        <li>🚫 ABC Bank will never ask you to disclose your OTP.</li>
+        <li>🛡️ If you did not request this account creation, please ignore this email.</li>
+    </ul>
 
-Once verified, you can continue with your account creation process.
+    <p>
+        Once verified, you can continue with your account creation process.
+    </p>
 
-Thank you for choosing ABC Bank.
+    <p>
+        Thank you for choosing ABC Bank.
+    </p>
 
-Regards,
-🏦 ABC Bank
+    <p>
+        Regards,<br>
+        🏦 <strong>ABC Bank</strong>
+    </p>
+
+</div>
 """
         },
 

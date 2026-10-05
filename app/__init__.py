@@ -19,6 +19,11 @@ def create_app():
     if not secret_key:
         raise RuntimeError("SECRET_KEY is not configured")
 
+    db_url = os.environ.get("DATABASE_URL", "sqlite:///bank.db")
+
+    if db_url and db_url.startswith("postgres://") :
+        db_url = db_url.replace("postgres://" , "postgresql://" ,1)
+
     app.config["SECRET_KEY"] = secret_key
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///bank.db"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False

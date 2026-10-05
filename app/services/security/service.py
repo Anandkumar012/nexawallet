@@ -13,6 +13,7 @@ def send_otp(email, ip, purpose):
     message = get_email_message(purpose)
 
     if message is None:
+        print(message)
         return {
             "success": False,
             "reason": "message",
@@ -29,6 +30,7 @@ def send_otp(email, ip, purpose):
     allowed, remaining = cooldown.check()
 
     if not allowed:
+        print(allowed)
         return {
             "success": False,
             "reason": "cooldown",
@@ -84,7 +86,8 @@ def send_otp(email, ip, purpose):
             "cooldown" : 60
         }
 
-    except Exception :
+    except Exception as e:
+        print(e)
         # Email/OTP process failed,
         # so release the reserved rate-limit slot.
         rate_limiter.release()
