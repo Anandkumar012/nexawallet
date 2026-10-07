@@ -44,7 +44,7 @@ def create_app():
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(public_bp)
-    #app.register_blueprint(app_bp)
+    app.register_blueprint(app_bp)
 
     with app.app_context():
         db.create_all()
